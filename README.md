@@ -16,11 +16,17 @@ The template's `_tasks` initializes a Git repository on `main` automatically. Be
 Example using the GitHub alias:
 
 ```bash
-copier copy --vcs-ref v0.2.0 \\
-  gh:sathyamangalamshreyas/copier-pixi-marimo-template \\
+copier copy \
+  git@github.com:sathyamangalamshreyas/copier-pixi-marimo-template.git \
   ./my-project
 ```
+Copier selects the latest stable Git tag by default. To pin a particular release instead, specify --vcs-ref, for example:
 
+```bash
+copier copy --vcs-ref v0.2.1 \
+  git@github.com:sathyamangalamshreyas/copier-pixi-marimo-template.git \
+  ./my-project
+```
 After generation:
 
 ```bash
