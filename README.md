@@ -13,17 +13,18 @@ A small Copier template for general-purpose Python projects managed with Pixi. I
 
 The template's `_tasks` initializes a Git repository on `main` automatically. Because this template runs a Git task, Copier must trust the repository. Add the exact source you use to your Copier `settings.yml`, or pass `--trust` after reviewing the template.
 
-Example using the GitHub alias:
+Use the SSH repository URL to generate a project, Copier selects the latest stable Git tag by default:
 
 ```bash
 copier copy \
   git@github.com:sathyamangalamshreyas/copier-pixi-marimo-template.git \
   ./my-project
 ```
-Copier selects the latest stable Git tag by default. To pin a particular release instead, specify --vcs-ref, for example:
+ To pin a particular release instead, specify --vcs-ref, for example:
 
 ```bash
-copier copy --vcs-ref v0.2.1 \
+copier copy \
+  --vcs-ref v0.2.1 \
   git@github.com:sathyamangalamshreyas/copier-pixi-marimo-template.git \
   ./my-project
 ```
