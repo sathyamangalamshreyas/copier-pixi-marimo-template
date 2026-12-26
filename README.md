@@ -15,19 +15,17 @@ The template's `_tasks` initializes a Git repository on `main` automatically. Be
 
 Use the SSH repository URL to generate a project, Copier selects the latest stable Git tag by default:
 
-```bash
-copier copy \
+<pre><code>copier copy \
   git@github.com:sathyamangalamshreyas/copier-pixi-marimo-template.git \
-  ./my-project
-```
- To pin a particular release instead, specify --vcs-ref, for example:
+  ./my-project</code></pre>
 
-```bash
-copier copy \
-  --vcs-ref v0.2.1 \
+To pin a particular release instead, specify --vcs-ref, for example:
+
+<pre><code>copier copy \
+  <b>--vcs-ref v0.2.1</b> \
   git@github.com:sathyamangalamshreyas/copier-pixi-marimo-template.git \
-  ./my-project
-```
+  ./my-project</code></pre>
+
 After generation:
 
 ```bash
