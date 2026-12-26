@@ -1,0 +1,57 @@
+# {{ project_name }}
+
+A Python project managed with [Pixi](https://pixi.prefix.dev/), with [marimo](https://marimo.io/) notebooks, Ruff linting and formatting, ty type checking, and prek Git hooks.
+
+## Environment
+
+```bash
+git init
+pixi install
+pixi run hooks-install
+```
+
+The selected Python version is `{{ python_version }}`. Dependencies are resolved into `pixi.lock`; commit that file so the development environment is reproducible.
+
+## Project layout
+
+```text
+.
+├── data/
+│   ├── processed/
+│   └── raw/
+├── notebooks/    # marimo notebooks (.py)
+├── scripts/      # Python (.py) and SQL (.sql) scripts
+├── .vscode/
+├── marimo.toml
+├── pixi.toml
+├── prek.toml
+├── ty.toml
+└── .ruff.toml
+```
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `pixi run lint` | Lint and format scripts and notebooks |
+| `pixi run lint-py` | Lint and format `scripts/` |
+| `pixi run lint-nb` | Lint, validate, and format `notebooks/` |
+| `pixi run typecheck` | Type-check scripts and notebooks |
+| `pixi run type-py` | Type-check `scripts/` |
+| `pixi run type-nb` | Type-check `notebooks/` |
+| `pixi run hooks-install` | Install prek Git hooks |
+| `pixi run hooks` | Run all hooks against all files |
+
+## marimo notebooks
+
+Run marimo from the project environment:
+
+```bash
+pixi run marimo edit notebooks
+```
+
+The VS Code workspace settings point marimo's Ruff and ty integrations at the binaries installed by Pixi. The marimo extension's uv integration is disabled so dependency management remains with Pixi.
+
+## Git hooks
+
+The hooks are installed during initial setup. They use the committed `pixi.lock`. If you change `pixi.toml`, run `pixi install` and commit the updated lockfile before running the hooks.

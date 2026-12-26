@@ -1,0 +1,56 @@
+minimum_prek_version = "0.6.2"
+
+# Built-in hooks are provided by prek and require no external repository.
+[[repos]]
+repo = "builtin"
+
+hooks = [
+    { id = "trailing-whitespace", priority = 0 },
+    { id = "end-of-file-fixer", priority = 1 },
+    { id = "check-toml", priority = 2 },
+    { id = "check-yaml", priority = 2 },
+    { id = "check-merge-conflict", priority = 2 },
+    { id = "detect-private-key", priority = 2 },
+    { id = "check-added-large-files", args = ["--maxkb=1024"], priority = 2 },
+]
+
+# Local Python tooling runs inside the project's locked Pixi environment.
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "ruff-check"
+name = "ruff check"
+entry = "pixi run --locked ruff check --fix"
+language = "system"
+types = ["python"]
+files = "^(scripts|notebooks)/"
+priority = 10
+
+[[repos.hooks]]
+id = "marimo-check"
+name = "marimo check"
+entry = "pixi run --locked marimo check --fix"
+language = "system"
+types = ["python"]
+files = "^notebooks/"
+priority = 20
+
+[[repos.hooks]]
+id = "ruff-format"
+name = "ruff format"
+entry = "pixi run --locked ruff format"
+language = "system"
+types = ["python"]
+files = "^(scripts|notebooks)/"
+priority = 30
+
+[[repos.hooks]]
+id = "ty"
+name = "ty check"
+entry = "pixi run --locked ty check scripts notebooks"
+language = "system"
+types = ["python"]
+files = "^(scripts|notebooks)/"
+pass_filenames = false
+priority = 40

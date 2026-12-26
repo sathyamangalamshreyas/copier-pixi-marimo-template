@@ -1,0 +1,32 @@
+line-length = 88
+target-version = "py{{ python_version | replace('.', '') }}"
+
+[lint]
+select = [
+    "E", "W", "F", "I", "UP", "B", "SIM", "C4",
+    "N", "PL", "RUF", "PTH",
+    "NPY", "PD",
+    "ANN",
+]
+ignore = [
+    "N803",  # uppercase argument names (X_train)
+    "N806",  # uppercase local variables (X_train)
+]
+
+[lint.per-file-ignores]
+"notebooks/**/*.py" = [
+    "ANN",      # marimo cells are generated functions
+    "B018",     # bare expression as cell output
+    "E402",     # imports may appear in notebook cells
+    "E501",     # long Markdown / LaTeX lines
+    "F841",     # unused locals during exploration
+    "PLC0415",  # imports inside a cell
+    "PLR0913",  # generated cell signatures may have many parameters
+    "PLR0917",  # generated positional cell parameters
+    "PLR1711",  # bare return is managed by marimo
+    "PLR2004",  # magic numbers during exploration
+    "RUF052",   # marimo's cell-private variables
+]
+
+[format]
+docstring-code-format = true

@@ -1,0 +1,47 @@
+_min_copier_version: "9.3.1"
+_subdirectory: template
+_templates_suffix: .jinja
+
+_message_after_copy: |
+  Project {{ project_name }} has been created.
+
+  Next steps:
+
+    cd {{ _copier_conf.dst_path }}
+    git init
+    pixi install
+    pixi run hooks-install
+    git add .
+    git commit -m "Initial project scaffold"
+
+  Run the project checks:
+
+    pixi run lint
+    pixi run typecheck
+
+project_name:
+  type: str
+  help: What is the project name?
+  placeholder: My Python Project
+  validator: >-
+    {% if not project_name.strip() %}
+    Project name cannot be empty.
+    {% endif %}
+
+project_slug:
+  type: str
+  help: Project name used for the Pixi workspace
+  default: "{{ project_name | lower | replace(' ', '-') }}"
+  validator: >-
+    {% if not (project_slug | regex_search('^[a-z0-9]+(-[a-z0-9]+)*$')) %}
+    Use lowercase letters, numbers, and single hyphens only.
+    {% endif %}
+
+python_version:
+  type: str
+  help: Which Python version should this project use?
+  default: "3.12"
+  choices:
+    - "3.12"
+    - "3.13"
+    - "3.14"

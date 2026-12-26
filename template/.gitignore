@@ -1,0 +1,18 @@
+# Pixi
+.pixi/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Tool caches
+.ruff_cache/
+.ty_cache/
+.pytest_cache/
+.mypy_cache/
+
+# marimo / notebook artifacts
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store

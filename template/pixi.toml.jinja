@@ -1,0 +1,29 @@
+[workspace]
+name = "{{ project_slug }}"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+requires-pixi = ">=0.84.0"
+
+[dependencies]
+python = "{{ python_version }}.*"
+ruff = ">=0.16.10,<0.17"
+
+[pypi-dependencies]
+marimo = ">=0.26.1,<0.27"
+ty = ">=1.5.0,<1.6"
+prek = ">=0.6.2,<0.7"
+
+[tasks]
+# Fix, lint, and format
+lint-nb = "ruff check --fix notebooks && marimo check --fix notebooks && ruff format notebooks"
+lint-py = "ruff check --fix scripts && ruff format scripts"
+lint = { depends-on = ["lint-py", "lint-nb"] }
+
+# Type checking
+type-py = "ty check scripts"
+type-nb = "ty check notebooks"
+typecheck = { depends-on = ["type-py", "type-nb"] }
+
+# Git hooks
+hooks-install = "prek install"
+hooks = "prek run --all-files"
