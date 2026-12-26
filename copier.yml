@@ -1,14 +1,53 @@
-_min_copier_version: "9.3.1"
+_min_copier_version: "9.19.2"
 _subdirectory: template
 _templates_suffix: .jinja
 
+# Jinja configuration
+_envops:
+  undefined: jinja2.StrictUndefined
+  keep_trailing_newline: true
+
+# Copier's default exclusions are restored explicitly because this template
+# renders from a dedicated subdirectory. Project environments and caches are
+# also excluded from the generated project.
+_exclude:
+  - "copier.yml"
+  - "copier.yaml"
+  - "~*"
+  - "*.py[co]"
+  - "__pycache__"
+  - ".git"
+  - ".DS_Store"
+  - ".svn"
+  - ".venv"
+  - ".pixi"
+  - ".ruff_cache"
+  - ".pytest_cache"
+  - ".ty_cache"
+  # Project-owned files and directories are copied once, but never rendered
+  # or overwritten by subsequent Copier updates.
+  - |
+    {% if _copier_operation == 'update' -%}
+    /README.md
+    /scripts/
+    /tests/
+    /notebooks/
+    /data/
+    {%- endif %}
+
+# Initialize Git only when a project is first generated.
+_tasks:
+  - command: ["git", "init", "--initial-branch=main"]
+    when: "{{ _copier_operation == 'copy' }}"
+
 _message_after_copy: |
-  Project {{ project_name }} has been created.
+  Project {{ project_name }} has been created successfully.
+
+  A Git repository has already been initialized on branch `main`.
 
   Next steps:
 
     cd {{ _copier_conf.dst_path }}
-    git init
     pixi install
     pixi run hooks-install
     git add .
@@ -18,6 +57,10 @@ _message_after_copy: |
 
     pixi run lint
     pixi run typecheck
+
+# --------------------------------------------------
+# Questions
+# --------------------------------------------------
 
 project_name:
   type: str
@@ -30,18 +73,23 @@ project_name:
 
 project_slug:
   type: str
-  help: Project name used for the Pixi workspace
+  help: Project name (lowercase, dashes allowed)
   default: "{{ project_name | lower | replace(' ', '-') }}"
   validator: >-
-    {% if not (project_slug | regex_search('^[a-z0-9]+(-[a-z0-9]+)*$')) %}
-    Use lowercase letters, numbers, and single hyphens only.
+    {% if not (project_slug | regex_search('^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$')) %}
+    Use lowercase letters, digits and single dashes; start with a letter.
     {% endif %}
 
 python_version:
   type: str
   help: Which Python version should this project use?
-  default: "3.12"
+  default: "3.13"
   choices:
     - "3.12"
     - "3.13"
     - "3.14"
+
+github_user:
+  type: str
+  help: GitHub user or organisation
+  default: ""
