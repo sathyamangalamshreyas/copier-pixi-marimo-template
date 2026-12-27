@@ -15,6 +15,10 @@ ty = ">=1.5.0,<1.6"
 prek = ">=0.6.2,<0.7"
 
 [tasks]
+# Git hooks
+hooks-install = "prek install"
+hooks = "prek run --all-files"
+
 # ==================================================
 # Linting and formatting
 # ==================================================
@@ -38,12 +42,13 @@ ruff format "{% raw %}{{ target }}{% endraw %}" || lint_status=1
 exit "$lint_status"
 """
 
-[tasks.lint] = { cmd = """
+[tasks.lint]
+cmd = """
 lint_status=0
 pixi run --locked lint-py || lint_status=1
 pixi run --locked lint-nb || lint_status=1
 exit "$lint_status"
-""" }
+"""
 
 # ==================================================
 # Type checking
@@ -64,10 +69,3 @@ pixi run --locked type-py || type_status=1
 pixi run --locked type-nb || type_status=1
 exit "$type_status"
 """
-
-# ==================================================
-# Git hooks
-# ==================================================
-
-hooks-install = "prek install"
-hooks = "prek run --all-files"
