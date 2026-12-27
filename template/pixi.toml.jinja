@@ -15,16 +15,53 @@ ty = ">=1.5.0,<1.6"
 prek = ">=0.6.2,<0.7"
 
 [tasks]
-# Fix, lint, and format
-lint-nb = "ruff check --fix notebooks && marimo check --fix notebooks && ruff format notebooks"
-lint-py = "ruff check --fix scripts && ruff format scripts"
-lint = { depends-on = ["lint-py", "lint-nb"] }
+# ==================================================
+# Linting and formatting
+# ==================================================
 
+# Run every fixer/formatter, even if an earlier command reports an error.
+# Preserve a non-zero exit status if any command fails.
+lint-nb = """
+lint_status=0
+ruff check --fix notebooks || lint_status=1
+marimo check --fix notebooks || lint_status=1
+ruff format notebooks || lint_status=1
+exit "$lint_status"
+"""
+
+lint-py = """
+lint_status=0
+ruff check --fix scripts || lint_status=1
+ruff format scripts || lint_status=1
+exit "$lint_status"
+"""
+
+# Run both lint tasks, even if one of them fails.
+lint = """
+lint_status=0
+pixi run --locked lint-py || lint_status=1
+pixi run --locked lint-nb || lint_status=1
+exit "$lint_status"
+"""
+
+# ==================================================
 # Type checking
+# ==================================================
+
 type-py = "ty check scripts"
 type-nb = "ty check notebooks"
-typecheck = { depends-on = ["type-py", "type-nb"] }
 
+# Run both type checks, even if the first one reports errors.
+typecheck = """
+type_status=0
+pixi run --locked type-py || type_status=1
+pixi run --locked type-nb || type_status=1
+exit "$type_status"
+"""
+
+# ==================================================
 # Git hooks
+# ==================================================
+
 hooks-install = "prek install"
 hooks = "prek run --all-files"
