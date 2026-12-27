@@ -19,40 +19,46 @@ prek = ">=0.6.2,<0.7"
 # Linting and formatting
 # ==================================================
 
-# Run every fixer/formatter, even if an earlier command reports an error.
-# Preserve a non-zero exit status if any command fails.
-lint-nb = """
+[tasks.lint-nb]
+args = [{ arg = "target", default = "notebooks" }]
+cmd = """
 lint_status=0
-ruff check --fix notebooks || lint_status=1
-marimo check --fix notebooks || lint_status=1
-ruff format notebooks || lint_status=1
+ruff check --fix "{% raw %}{{ target }}{% endraw %}" || lint_status=1
+marimo check --fix "{% raw %}{{ target }}{% endraw %}" || lint_status=1
+ruff format "{% raw %}{{ target }}{% endraw %}" || lint_status=1
 exit "$lint_status"
 """
 
-lint-py = """
+[tasks.lint-py]
+args = [{ arg = "target", default = "scripts" }]
+cmd = """
 lint_status=0
-ruff check --fix scripts || lint_status=1
-ruff format scripts || lint_status=1
+ruff check --fix "{% raw %}{{ target }}{% endraw %}" || lint_status=1
+ruff format "{% raw %}{{ target }}{% endraw %}" || lint_status=1
 exit "$lint_status"
 """
 
-# Run both lint tasks, even if one of them fails.
-lint = """
+[tasks.lint] = { cmd = """
 lint_status=0
 pixi run --locked lint-py || lint_status=1
 pixi run --locked lint-nb || lint_status=1
 exit "$lint_status"
-"""
+""" }
 
 # ==================================================
 # Type checking
 # ==================================================
 
-type-py = "ty check scripts"
-type-nb = "ty check notebooks"
+[tasks.type-py]
+args = [{ arg = "target", default = "scripts" }]
+cmd = 'ty check "{% raw %}{{ target }}{% endraw %}"'
 
-# Run both type checks, even if the first one reports errors.
-typecheck = """
+[tasks.type-nb]
+args = [{ arg = "target", default = "notebooks" }]
+cmd = 'ty check "{% raw %}{{ target }}{% endraw %}"'
+
+[tasks.typecheck]
+cmd = """
 type_status=0
 pixi run --locked type-py || type_status=1
 pixi run --locked type-nb || type_status=1
